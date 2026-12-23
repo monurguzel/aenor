@@ -14,6 +14,7 @@ import { NewBadge } from "@/components/new-badge"
 import { FormatRail, GenreRail } from "@/components/studio-rails"
 import { TrendingPresets } from "@/components/trending-presets"
 import { buttonVariants } from "@/components/ui/button"
+import { SiteFooter } from "@/components/site-footer"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { formatImage, genreImage } from "@/lib/studios"
 import { cn } from "@/lib/utils"
@@ -307,6 +308,7 @@ export default function ExplorePage() {
           />
           <TrendingPresets />
         </section>
+        <SiteFooter className="mx-auto max-w-page" />
       </div>
     </ScrollArea>
   )
