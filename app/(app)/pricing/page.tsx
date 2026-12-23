@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { CreditPackSelector } from "@/components/credit-pack-selector"
 
+import { SiteFooter } from "@/components/site-footer"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
   IMAGE_MODELS,
@@ -51,6 +53,7 @@ export default function PricingPage() {
         <div className="w-full max-w-270">
           <p className="mb-4 text-center text-sm text-muted-foreground">Pricing preview · illustrative packages · checkout not yet available</p>
           <CreditPackSelector />
+          <p className="mt-5 text-center text-xs text-muted-foreground">See our <Link href="/legal/refunds" className="underline underline-offset-4">Credits and Refund Policy</Link> and <Link href="/legal/terms" className="underline underline-offset-4">Terms of Service</Link>.</p>
         </div>
 
         <section className="flex w-full max-w-270 flex-col gap-3.5 rounded-[16px] border bg-panel px-6 py-5">
@@ -78,6 +81,7 @@ export default function PricingPage() {
             ))}
           </ul>
         </section>
+        <SiteFooter className="mx-auto max-w-page" />
       </div>
     </ScrollArea>
   )
