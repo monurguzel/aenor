@@ -19,6 +19,7 @@ export async function GET(request: Request) {
   ])
 
   return Response.json({
+    orgId: member.orgId,
     balance,
     plan,
     ledger: ledger?.map((entry) => ({
@@ -29,5 +30,5 @@ export async function GET(request: Request) {
       userId: entry.userId,
       createdAt: entry.createdAt.getTime(),
     })),
-  })
+  }, { headers: { "Cache-Control": "private, no-store" } })
 }
