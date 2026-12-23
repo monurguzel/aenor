@@ -41,7 +41,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  /* OpenStudio additions on top of the shadcn roles. */
+  /* AENOR additions on top of the shadcn roles. */
   --color-panel: var(--panel);
   --color-raised: var(--raised);
   --color-track: var(--track);
@@ -59,7 +59,7 @@
 }
 
 /*
- * OpenStudio is dark only: the palette lives on :root, and <html> carries the
+ * AENOR is dark only: the palette lives on :root, and <html> carries the
  * `dark` class so shadcn's `dark:` variants resolve against it.
  */
 :root {
@@ -70,7 +70,7 @@
   --card-foreground: #ffffff;
   --popover: #16171a;
   --popover-foreground: #ffffff;
-  --primary: #d1fe17;
+  --primary: #2BFF00;
   --primary-foreground: #0b0c0e;
   --secondary: #1f2024;
   --secondary-foreground: #ffffff;
@@ -81,8 +81,8 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: rgb(255 255 255 / 6%);
   --input: rgb(255 255 255 / 12%);
-  --ring: #d1fe17;
-  --chart-1: #d1fe17;
+  --ring: #2BFF00;
+  --chart-1: #2BFF00;
   --chart-2: #8b8d93;
   --chart-3: #6e7076;
   --chart-4: #26272b;
@@ -90,18 +90,18 @@
   --radius: 0.625rem;
   --sidebar: #111214;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #d1fe17;
+  --sidebar-primary: #2BFF00;
   --sidebar-primary-foreground: #0b0c0e;
   --sidebar-accent: #1f2024;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 6%);
-  --sidebar-ring: #d1fe17;
+  --sidebar-ring: #2BFF00;
 
   /* Surfaces: background < panel < card < muted < secondary < raised. */
   --panel: #111214;
   --raised: #26272b;
   --track: #2a2b30;
-  --primary-shadow: #8fb000;
+  --primary-shadow: #158600;
   /* Text steps between foreground and muted-foreground, and below it. */
   --soft: #c9cbd0;
   --subtle: #a4a6ac;

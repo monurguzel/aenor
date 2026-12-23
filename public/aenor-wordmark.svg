@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 120" role="img" aria-label="AENOR">
+  <svg x="0" y="0" width="120" height="120" viewBox="440 146 465 465">
+    <path d="M800 406 C765 354 717 343 675 374 C632 406 614 464 585 497 C556 531 513 515 500 488 C478 450 514 387 556 327 C603 259 647 228 685 238 C738 249 754 303 748 373 C742 431 734 483 766 509 C791 531 823 520 846 498" fill="none" stroke="#2BFF00" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <text x="129" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="87" letter-spacing="-4" fill="#ffffff">aenor</text>
+</svg>

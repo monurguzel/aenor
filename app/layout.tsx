@@ -16,10 +16,11 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "OpenStudio",
-    template: "%s · OpenStudio",
+    default: "AENOR",
+    template: "%s · AENOR",
   },
-  description: "AI video, image and audio generation.",
+  description: "AENOR — your AI creative studio for video, image and audio generation.",
+  applicationName: "AENOR",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex h-full flex-col">
         <ClerkProvider
-          appearance={{ theme: shadcn }}
+          appearance={{
+            theme: shadcn,
+            options: { logoImageUrl: "/aenor-wordmark.svg", logoLinkUrl: "/" },
+            variables: { colorPrimary: "#2BFF00", colorPrimaryForeground: "#0b0c0e" },
+          }}
           taskUrls={{
             "choose-organization": "/session-tasks/choose-organization",
           }}
