@@ -1,4 +1,6 @@
+import { sql } from "drizzle-orm"
 import {
+  check,
   index,
   integer,
   jsonb,
@@ -87,3 +89,35 @@ export const creditLedger = pgTable(
 )
 
 export type LedgerRow = typeof creditLedger.$inferSelect
+
+
+/** A purchase intent. Drafts cannot be charged or credited; only verified captures may settle pending orders. */
+export const creditOrders = pgTable(
+  "credit_orders",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    orgId: text().notNull(),
+    userId: text().notNull(),
+    packId: text().notNull(),
+    packName: text().notNull(),
+    credits: integer().notNull(),
+    amountMinor: integer().notNull(),
+    currency: text().notNull().default("USD"),
+    provider: text().notNull().default("oceanpayment"),
+    status: text().$type<"draft" | "pending" | "paid" | "cancelled">().notNull().default("draft"),
+    providerPaymentId: text(),
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp({ withTimezone: true }),
+  },
+  (table) => [
+    index("credit_orders_org_created_idx").on(table.orgId, table.createdAt),
+    uniqueIndex("credit_orders_org_draft_idx").on(table.orgId, table.packId).where(sql`${table.status} = 'draft'`),
+    uniqueIndex("credit_orders_provider_payment_idx").on(table.provider, table.providerPaymentId),
+    check("credit_orders_positive_values", sql`${table.credits} > 0 AND ${table.amountMinor} > 0`),
+    check("credit_orders_currency_check", sql`${table.currency} = 'USD'`),
+    check("credit_orders_status_check", sql`${table.status} IN ('draft', 'pending', 'paid', 'cancelled')`),
+    check("credit_orders_paid_check", sql`(${table.status} = 'paid' AND ${table.paidAt} IS NOT NULL AND ${table.providerPaymentId} IS NOT NULL) OR (${table.status} <> 'paid' AND ${table.paidAt} IS NULL AND ${table.providerPaymentId} IS NULL)`),
+  ]
+)
+
+export type CreditOrderRow = typeof creditOrders.$inferSelect

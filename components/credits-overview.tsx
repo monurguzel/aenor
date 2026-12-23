@@ -24,6 +24,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { formatCredits } from "@/lib/catalog"
+import { formatPackPrice } from "@/lib/credit-packs"
 import { formatTimestamp } from "@/components/studio/job-meta"
 import { cn } from "@/lib/utils"
 
@@ -32,6 +33,16 @@ type Entry = {
   type: "grant" | "charge" | "refund"
   amount: number
   description: string
+  createdAt: number
+}
+
+type PurchaseOrder = {
+  id: string
+  packName: string
+  credits: number
+  amountMinor: number
+  currency: string
+  status: "draft" | "pending" | "paid" | "cancelled"
   createdAt: number
 }
 
@@ -50,17 +61,36 @@ function formatAmount(amount: number) {
 /** The organization's balance, plan and ledger. */
 export function CreditsOverview() {
   const { isLoaded, orgId } = useAuth()
+  return <OrganizationCredits key={orgId ?? "none"} orgId={orgId} isLoaded={isLoaded} />
+}
+
+function OrganizationCredits({ orgId, isLoaded }: { orgId: string | null | undefined; isLoaded: boolean }) {
   const [overview, setOverview] = useState<Overview | null>(null)
+  const [orders, setOrders] = useState<PurchaseOrder[] | null>(null)
+  const [overviewError, setOverviewError] = useState(false)
+  const [ordersError, setOrdersError] = useState(false)
 
   useEffect(() => {
     if (!orgId) return
     let current = true
-    void fetch("/api/credits?ledger")
+    void fetch("/api/credits?ledger", { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((result) => {
-        if (current) setOverview(result)
+        if (current) {
+          if (result?.orgId === orgId) setOverview(result)
+          else setOverviewError(true)
+        }
       })
-      .catch(() => {})
+      .catch(() => { if (current) setOverviewError(true) })
+    void fetch("/api/credit-orders", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((result) => {
+        if (current) {
+          if (result?.orgId === orgId) setOrders(result.orders)
+          else setOrdersError(true)
+        }
+      })
+      .catch(() => { if (current) setOrdersError(true) })
     return () => {
       current = false
     }
@@ -74,6 +104,7 @@ export function CreditsOverview() {
     )
   }
 
+  if (overviewError) return <p role="alert" className="text-sm text-destructive">Could not load credits. Please refresh the page.</p>
   if (!overview) return <Spinner className="size-6 text-muted-foreground" />
 
   const { balance, plan, ledger } = overview
@@ -105,27 +136,45 @@ export function CreditsOverview() {
 
         <Card>
           <CardHeader>
-            <CardDescription>Plan</CardDescription>
+            <CardDescription>{plan ? "Plan" : "Credit packs"}</CardDescription>
             <CardTitle className="font-heading text-[34px]/9 font-bold uppercase">
-              {plan?.name ?? "Free"}
+              {plan?.name ?? "Pay as you go"}
             </CardTitle>
             <CardAction>
               <Link
                 href="/pricing"
                 className={cn(buttonVariants({ size: "lg" }), "px-3.5 font-semibold")}
               >
-                {plan ? "Change plan" : "Choose a plan"}
+                View packages
               </Link>
             </CardAction>
           </CardHeader>
           <CardContent className="text-[13px] text-muted-foreground">
             {plan
               ? `${plan.credits.toLocaleString()} credits added every month`
-              : "No credits included. Pick a plan to start generating."}
+              : "Review one-time credit packages. Payments are not enabled yet."}
           </CardContent>
         </Card>
       </div>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Purchase history</CardTitle>
+          <CardDescription>Drafts are previews only. They do not add credits.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {ordersError ? <p role="alert" className="text-sm text-destructive">Could not load purchase history.</p> : orders === null ? <Spinner className="size-5 text-muted-foreground" /> : orders.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No purchase orders yet.</p>
+          ) : (
+            <Table>
+              <TableHeader><TableRow><TableHead>Package</TableHead><TableHead>Credits</TableHead><TableHead>Amount</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Date</TableHead></TableRow></TableHeader>
+              <TableBody>{orders.map((order) => <TableRow key={order.id}>
+                <TableCell>{order.packName}</TableCell><TableCell>{order.credits.toLocaleString()}</TableCell><TableCell>{formatPackPrice(order.amountMinor, order.currency)} {order.currency}</TableCell><TableCell className="capitalize">{order.status}</TableCell><TableCell className="text-right text-muted-foreground">{formatTimestamp(order.createdAt)}</TableCell>
+              </TableRow>)}</TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
       <Card>
         <CardHeader>
           <CardTitle>Usage history</CardTitle>

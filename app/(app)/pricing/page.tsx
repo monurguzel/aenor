@@ -1,19 +1,16 @@
-import { Suspense } from "react"
 import type { Metadata } from "next"
-import { PricingTable } from "@clerk/nextjs"
+import { CreditPackSelector } from "@/components/credit-pack-selector"
 
 import { ScrollArea } from "@/components/ui/scroll-area"
 import {
-  CREDIT_USD,
   IMAGE_MODELS,
-  MARGIN,
   SPEECH_MODELS,
   VIDEO_MODELS,
   formatCredits,
   toCredits,
 } from "@/lib/catalog"
 
-export const metadata: Metadata = { title: "Plans" }
+export const metadata: Metadata = { title: "AENOR credits" }
 
 const seedance = VIDEO_MODELS[0]
 const wan = VIDEO_MODELS.find((model) => model.id.includes("wan"))!
@@ -44,19 +41,16 @@ export default function PricingPage() {
       <div className="flex flex-col items-center gap-8 px-4 pt-10 pb-12">
         <div className="flex flex-col items-center gap-2.5 text-center">
           <h1 className="font-heading text-[28px]/8 font-bold sm:text-[40px]/11 tracking-[-0.02em] uppercase">
-            Plans for teams
+            Create with AENOR.
           </h1>
           <p className="text-sm/5 text-muted-foreground">
-            One shared pool of credits for your organization. Every member
-            generates from it.
+            Flexible generation credits, shared across your organization.
           </p>
         </div>
 
         <div className="w-full max-w-270">
-          {/* The table reads the session, so it streams in. */}
-          <Suspense>
-            <PricingTable for="organization" newSubscriptionRedirectUrl="/credits" />
-          </Suspense>
+          <p className="mb-4 text-center text-sm text-muted-foreground">Pricing preview · illustrative packages · checkout not yet available</p>
+          <CreditPackSelector />
         </div>
 
         <section className="flex w-full max-w-270 flex-col gap-3.5 rounded-[16px] border bg-panel px-6 py-5">
@@ -65,8 +59,7 @@ export default function PricingPage() {
               What a credit buys
             </h2>
             <p className="text-[13px] text-muted-foreground">
-              1 credit is ${CREDIT_USD.toFixed(2)}. Generations cost the
-              model&apos;s price plus {Math.round((MARGIN - 1) * 100)}%.
+              Generation costs vary by model and settings.
             </p>
           </div>
           <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,0 +1,9 @@
+# AENOR credit purchases — phase 1
+
+Design direction: the original AENOR pricing and order-summary concept proposed in chat. Keep the existing app shell while branding is being prepared. A responsive three-package grid shows Starter, Creator and Studio; each card has its USD price, number of credits, one-time-payment label and an order review action. A separate review panel shows selected credits and total, with an explicit notice that checkout is not live. The credits page retains the shared organization balance and usage history and adds a purchase history. No card-entry UI, fake card logos or live payment control.
+
+The example prices are placeholders, not production pricing. The existing catalog prices (`CREDIT_USD`, `MARGIN`) and actual API fees, tax and processor fees must be reviewed before going live. Purchase orders snapshot package, USD amount in minor units, credit quantity, member and organization. Only organization administrators can create an order. Orders start as drafts and never grant credits. A future provider adapter must verify Oceanpayment notification authenticity, merchant/order ID, amount, currency, successful captured status and provider transaction ID before calling the settlement service. Settlement must be atomic and replay-safe. The initial release has no external payment endpoint, no real card collection and no client-accessible settlement endpoint.
+
+Existing Clerk plans remain supported for legacy environments, but the pricing page no longer embeds the Clerk Billing UI. The ledger is append-only; credit purchases and generation charges/refunds remain independently auditable. Merchant approval, tax calculation/disclosure, refund/reversal handling, support and policies must be completed before enabling paid checkout.
+
+The repository's Paper/Mobbin design integrations were not available in this workspace. This written design follows the prior AENOR concept and deliberately does not imitate a proprietary screen.
