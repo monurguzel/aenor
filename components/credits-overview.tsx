@@ -136,7 +136,7 @@ function OrganizationCredits({ orgId, isLoaded }: { orgId: string | null | undef
 
         <Card>
           <CardHeader>
-            <CardDescription>{plan ? "Plan" : "Credit packs"}</CardDescription>
+            <CardDescription>{plan ? "Plan" : "Credit top-ups"}</CardDescription>
             <CardTitle className="font-heading text-[34px]/9 font-bold uppercase">
               {plan?.name ?? "Pay as you go"}
             </CardTitle>
@@ -145,14 +145,14 @@ function OrganizationCredits({ orgId, isLoaded }: { orgId: string | null | undef
                 href="/pricing"
                 className={cn(buttonVariants({ size: "lg" }), "px-3.5 font-semibold")}
               >
-                View packages
+                Choose credits
               </Link>
             </CardAction>
           </CardHeader>
           <CardContent className="text-[13px] text-muted-foreground">
             {plan
               ? `${plan.credits.toLocaleString()} credits added every month`
-              : "Review one-time credit packages. Payments are not enabled yet."}
+              : "Choose a custom amount of credits. Payments are not enabled yet."}
           </CardContent>
         </Card>
       </div>

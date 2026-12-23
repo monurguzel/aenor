@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   }
   const body = await request.json().catch(() => null)
   const pack = parsePackSelection(body)
-  if (!pack) return Response.json({ error: "Select a valid credit package." }, { status: 400, headers: noStore })
+  if (!pack) return Response.json({ error: "Enter a whole number from 1 to 1,000 credits." }, { status: 400, headers: noStore })
   try {
     // The client may have changed its active organization while the pricing view was open.
     if (body.orgId !== orgId) return Response.json({ error: "Organization changed. Please review your order again." }, { status: 409, headers: noStore })

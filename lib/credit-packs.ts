@@ -1,23 +1,49 @@
-/** Draft catalog only. Review actual model, tax and processor costs before live sales. */
-export const CREDIT_PACKS = [
-  { id: "starter", name: "Starter", credits: 300, amountMinor: 999, currency: "USD", description: "For exploring and occasional projects." },
-  { id: "creator", name: "Creator", credits: 1000, amountMinor: 2999, currency: "USD", description: "For regular creative work." },
-  { id: "studio", name: "Studio", credits: 3000, amountMinor: 7999, currency: "USD", description: "For larger projects and teams." },
-] as const
+/** Retail top-up pricing. Separate from model-specific generation credit debits. */
+export const MIN_CREDITS_PER_ORDER = 1
+export const MAX_CREDITS_PER_ORDER = 1000
+export const CREDITS_PER_DOLLAR = 6
+export const DISCOUNT_BLOCK_CREDITS = 100
+export const BLOCK_DISCOUNT_PERCENT = 10
 
-export type CreditPack = (typeof CREDIT_PACKS)[number]
-export type CreditPackId = CreditPack["id"]
+export type CreditPack = {
+  id: "custom"
+  name: "Custom credits"
+  credits: number
+  amountMinor: number
+  subtotalMinor: number
+  discountMinor: number
+  discountedCredits: number
+  currency: "USD"
+}
 
-export function getCreditPack(id: unknown): CreditPack | undefined {
-  return CREDIT_PACKS.find((pack) => pack.id === id)
+/** Round the subtotal and final price once, in USD cents. */
+export function quoteCreditQuantity(quantity: unknown): CreditPack | undefined {
+  if (typeof quantity !== "number" || !Number.isSafeInteger(quantity) ||
+      quantity < MIN_CREDITS_PER_ORDER || quantity > MAX_CREDITS_PER_ORDER) return undefined
+
+  const discountedCredits = Math.floor(quantity / DISCOUNT_BLOCK_CREDITS) * DISCOUNT_BLOCK_CREDITS
+  const subtotalMinor = Math.round(quantity * 100 / CREDITS_PER_DOLLAR)
+  const amountMinor = Math.round((quantity * 100 - discountedCredits * BLOCK_DISCOUNT_PERCENT) / CREDITS_PER_DOLLAR)
+  return {
+    id: "custom",
+    name: "Custom credits",
+    credits: quantity,
+    amountMinor,
+    subtotalMinor,
+    discountMinor: subtotalMinor - amountMinor,
+    discountedCredits,
+    currency: "USD",
+  }
 }
 
 export function formatPackPrice(amountMinor: number, currency: string) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amountMinor / 100)
 }
 
-/** Only the identifier is supplied by a client; amounts always come from the server catalog. */
+/** The quantity is untrusted; amounts and discounts always come from the server formula. */
 export function parsePackSelection(body: unknown) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return undefined
-  return getCreditPack((body as { packId?: unknown }).packId)
+  const selection = body as { packId?: unknown; credits?: unknown }
+  if (selection.packId !== "custom") return undefined
+  return quoteCreditQuantity(selection.credits)
 }

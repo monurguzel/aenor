@@ -51,7 +51,7 @@ export default function PricingPage() {
         </div>
 
         <div className="w-full max-w-270">
-          <p className="mb-4 text-center text-sm text-muted-foreground">Pricing preview · illustrative packages · checkout not yet available</p>
+          <p className="mb-4 text-center text-sm text-muted-foreground">Custom credit top-ups · checkout not yet available</p>
           <CreditPackSelector />
           <p className="mt-5 text-center text-xs text-muted-foreground">See our <Link href="/legal/refunds" className="underline underline-offset-4">Credits and Refund Policy</Link> and <Link href="/legal/terms" className="underline underline-offset-4">Terms of Service</Link>.</p>
         </div>
